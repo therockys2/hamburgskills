@@ -1,0 +1,386 @@
+competition Competition;
+
+// User defined function
+void myblockfunction_Toggle_Staker();
+// User defined function
+void myblockfunction_Drehen_Zeit_S_Leistung__25(double myblockfunction_Drehen_Zeit_S_Leistung__25__Zeit, double myblockfunction_Drehen_Zeit_S_Leistung__25__Leistung);
+// User defined function
+void myblockfunction_Fahren_Zeit_S_Leistung__25(double myblockfunction_Fahren_Zeit_S_Leistung__25__Zeit, double myblockfunction_Fahren_Zeit_S_Leistung__25__Leistung);
+// User defined function
+void myblockfunction_Einstellungen();
+// User defined function
+void myblockfunction_Toggle_Doinker();
+// User defined function
+void myblockfunction_Toggle_Endgame();
+// User defined function
+void myblockfunction_Rechte_Fahrmotoren_Geschwindigkeit_re_in__25(double myblockfunction_Rechte_Fahrmotoren_Geschwindigkeit_re_in__25__Geschwindigkeit_re);
+// User defined function
+void myblockfunction_linke_Fahrmotoren_Geschwindigkeit_li_in__25(double myblockfunction_linke_Fahrmotoren_Geschwindigkeit_li_in__25__Geschwindigkeit_li);
+
+float myVariable;
+
+bool Staker_Position, Doinker_Position, Endgame_Position;
+
+// User defined function
+void myblockfunction_Toggle_Staker() {
+  if (Staker_Position) {
+    Staker_Position = false;
+    loader.set(false);
+  }
+  else {
+    Staker_Position = true;
+    loader.set(true);
+  }
+}
+
+// User defined function
+void myblockfunction_Drehen_Zeit_S_Leistung__25(double myblockfunction_Drehen_Zeit_S_Leistung__25__Zeit, double myblockfunction_Drehen_Zeit_S_Leistung__25__Leistung) {
+  myblockfunction_linke_Fahrmotoren_Geschwindigkeit_li_in__25(myblockfunction_Drehen_Zeit_S_Leistung__25__Leistung);
+  myblockfunction_Rechte_Fahrmotoren_Geschwindigkeit_re_in__25(0.0 - myblockfunction_Drehen_Zeit_S_Leistung__25__Leistung);
+  wait(myblockfunction_Drehen_Zeit_S_Leistung__25__Zeit, seconds);
+  myblockfunction_linke_Fahrmotoren_Geschwindigkeit_li_in__25(0.0);
+  myblockfunction_Rechte_Fahrmotoren_Geschwindigkeit_re_in__25(0.0);
+}
+
+// User defined function
+void myblockfunction_Fahren_Zeit_S_Leistung__25(double myblockfunction_Fahren_Zeit_S_Leistung__25__Zeit, double myblockfunction_Fahren_Zeit_S_Leistung__25__Leistung) {
+  myblockfunction_Rechte_Fahrmotoren_Geschwindigkeit_re_in__25(myblockfunction_Fahren_Zeit_S_Leistung__25__Leistung);
+  myblockfunction_linke_Fahrmotoren_Geschwindigkeit_li_in__25(myblockfunction_Fahren_Zeit_S_Leistung__25__Leistung);
+  wait(myblockfunction_Fahren_Zeit_S_Leistung__25__Zeit, seconds);
+  myblockfunction_Rechte_Fahrmotoren_Geschwindigkeit_re_in__25(0.0);
+  myblockfunction_linke_Fahrmotoren_Geschwindigkeit_li_in__25(0.0);
+}
+
+// User defined function
+void myblockfunction_Einstellungen() {
+  // Kommentar
+  Staker_Position = true;
+  Mo_li_1.setVelocity(100.0, percent);
+  Mo_li_2.setVelocity(100.0, percent);
+  Mo_li_3.setVelocity(100.0, percent);
+  Mo_li_1.setMaxTorque(100.0, percent);
+  Mo_li_2.setMaxTorque(100.0, percent);
+  Mo_li_3.setMaxTorque(100.0, percent);
+  Mo_re_1.setVelocity(100.0, percent);
+  Mo_re_2.setVelocity(100.0, percent);
+  Mo_re_3.setVelocity(100.0, percent);
+  Mo_re_1.setMaxTorque(100.0, percent);
+  Mo_re_2.setMaxTorque(100.0, percent);
+  Mo_re_3.setMaxTorque(100.0, percent);
+  intake.setMaxTorque(100.0, percent);
+  intake.setVelocity(100.0, percent);
+  longgoal.setMaxTorque(100.0, percent);
+  longgoal.setVelocity(100.0, percent);
+  longgoal.setStopping(hold);
+}
+
+// User defined function
+void myblockfunction_Toggle_Doinker() {
+  if (Doinker_Position) {
+    Doinker_Position = false;
+    middlegoal.set(false);
+  }
+  else {
+    Doinker_Position = true;
+    middlegoal.set(true);
+  }
+}
+
+// User defined function
+void myblockfunction_Toggle_Endgame() {
+  if (Endgame_Position) {
+    Endgame_Position = false;
+    endgame.set(false);
+  }
+  else {
+    Endgame_Position = true;
+    endgame.set(true);
+  }
+}
+
+// User defined function
+void myblockfunction_Rechte_Fahrmotoren_Geschwindigkeit_re_in__25(double myblockfunction_Rechte_Fahrmotoren_Geschwindigkeit_re_in__25__Geschwindigkeit_re) {
+  Mo_re_1.setVelocity(myblockfunction_Rechte_Fahrmotoren_Geschwindigkeit_re_in__25__Geschwindigkeit_re, percent);
+  Mo_re_2.setVelocity(myblockfunction_Rechte_Fahrmotoren_Geschwindigkeit_re_in__25__Geschwindigkeit_re, percent);
+  Mo_re_3.setVelocity(myblockfunction_Rechte_Fahrmotoren_Geschwindigkeit_re_in__25__Geschwindigkeit_re, percent);
+  Mo_re_1.spin(forward);
+  Mo_re_2.spin(forward);
+  Mo_re_3.spin(forward);
+}
+
+// User defined function
+void myblockfunction_linke_Fahrmotoren_Geschwindigkeit_li_in__25(double myblockfunction_linke_Fahrmotoren_Geschwindigkeit_li_in__25__Geschwindigkeit_li) {
+  Mo_li_1.setVelocity(myblockfunction_linke_Fahrmotoren_Geschwindigkeit_li_in__25__Geschwindigkeit_li, percent);
+  Mo_li_2.setVelocity(myblockfunction_linke_Fahrmotoren_Geschwindigkeit_li_in__25__Geschwindigkeit_li, percent);
+  Mo_li_3.setVelocity(myblockfunction_linke_Fahrmotoren_Geschwindigkeit_li_in__25__Geschwindigkeit_li, percent);
+  Mo_li_1.spin(forward);
+  Mo_li_2.spin(forward);
+  Mo_li_3.spin(forward);
+}
+
+// "when Controller1 ButtonL2 pressed" hat block
+void onevent_Controller1ButtonL2_pressed_0() {
+  intake.spin(reverse);
+  middlegoal.set(false);
+}
+
+// "when Controller1 ButtonY released" hat block
+void onevent_Controller1ButtonY_released_0() {
+  loader.set(false);
+  wait(0.2, seconds);
+  waitUntil(Controller1.ButtonY.pressing());
+  loader.set(true);
+  wait(0.2, seconds);
+}
+
+// "when Controller1 ButtonL2 released" hat block
+void onevent_Controller1ButtonL2_released_0() {
+  intake.stop();
+}
+
+// "when Controller1 ButtonR1 pressed" hat block
+void onevent_Controller1ButtonR1_pressed_0() {
+  intake.spin(reverse);
+  middlegoal.set(true);
+}
+
+// "when Controller1 ButtonR1 released" hat block
+void onevent_Controller1ButtonR1_released_0() {
+  intake.stop();
+}
+
+// "when Controller1 ButtonL1 pressed" hat block
+void onevent_Controller1ButtonL1_pressed_0() {
+  intake.spin(reverse);
+  longgoal.spin(forward);
+  middlegoal.set(true);
+}
+
+// "when driver control" hat block
+int ondriver_drivercontrol_0() {
+  while (true) {
+    Mo_li_1.setStopping(coast);
+    Mo_li_2.setStopping(coast);
+    Mo_li_3.setStopping(coast);
+    Mo_re_1.setStopping(coast);
+    Mo_re_2.setStopping(coast);
+    Mo_re_3.setStopping(coast);
+    myblockfunction_Rechte_Fahrmotoren_Geschwindigkeit_re_in__25(Controller1.Axis3.position() - Controller1.Axis1.position());
+    myblockfunction_linke_Fahrmotoren_Geschwindigkeit_li_in__25(Controller1.Axis3.position() + Controller1.Axis1.position());
+  wait(5, msec);
+  }
+  return 0;
+}
+
+// "when Controller1 ButtonLeft released" hat block
+void onevent_Controller1ButtonLeft_released_0() {
+  middlegoal.set(true);
+  loader.set(true);
+  endgame.set(false);
+}
+
+// "when autonomous" hat block
+int onauton_autonomous_0() {
+  Mo_li_1.setStopping(hold);
+  Mo_li_2.setStopping(hold);
+  Mo_li_3.setStopping(hold);
+  Mo_re_1.setStopping(hold);
+  Mo_re_2.setStopping(hold);
+  Mo_re_3.setStopping(hold);
+  longgoal.setStopping(hold);
+  // links
+  intake.spin(reverse);
+  intake.spin(reverse);
+  middlegoal.set(true);
+  myblockfunction_Fahren_Zeit_S_Leistung__25(1.87, 30.0);
+  wait(0.5, seconds);
+  myblockfunction_Drehen_Zeit_S_Leistung__25(0.785, 25.0);
+  // fährt loader
+  wait(0.5, seconds);
+  myblockfunction_Fahren_Zeit_S_Leistung__25(1.8, 30.0);
+  wait(0.5, seconds);
+  myblockfunction_Fahren_Zeit_S_Leistung__25(0.4, -20.0);
+  wait(0.5, seconds);
+  myblockfunction_Fahren_Zeit_S_Leistung__25(0.7, 30.0);
+  wait(0.5, seconds);
+  myblockfunction_Fahren_Zeit_S_Leistung__25(0.6, -20.0);
+  wait(0.5, seconds);
+  myblockfunction_Fahren_Zeit_S_Leistung__25(1.0, 30.0);
+  wait(0.5, seconds);
+  // loader fertig
+  myblockfunction_Fahren_Zeit_S_Leistung__25(1.0, -30.0);
+  loader.set(true);
+  myblockfunction_Drehen_Zeit_S_Leistung__25(0.785, -25.0);
+  wait(0.5, seconds);
+  myblockfunction_Fahren_Zeit_S_Leistung__25(1.2, 30.0);
+  wait(0.5, seconds);
+  // steht an bande
+  myblockfunction_Fahren_Zeit_S_Leistung__25(1.68, -17.0);
+  wait(0.5, seconds);
+  myblockfunction_Drehen_Zeit_S_Leistung__25(0.781, 25.0);
+  wait(0.5, seconds);
+  myblockfunction_Fahren_Zeit_S_Leistung__25(1.8, -17.0);
+  // steht longgoal
+  myblockfunction_Fahren_Zeit_S_Leistung__25(0.17, 30.0);
+  wait(0.5, seconds);
+  longgoal.spin(forward);
+  intake.spin(forward);
+  wait(0.15, seconds);
+  intake.spin(reverse);
+  wait(3.0, seconds);
+  myblockfunction_Fahren_Zeit_S_Leistung__25(0.3, 35.0);
+  wait(0.5, seconds);
+  myblockfunction_Drehen_Zeit_S_Leistung__25(0.9, 25.0);
+  longgoal.stop();
+  wait(0.5, seconds);
+  myblockfunction_Fahren_Zeit_S_Leistung__25(1.3, 35.0);
+  wait(0.5, seconds);
+  myblockfunction_Drehen_Zeit_S_Leistung__25(0.17, -25.0);
+  wait(0.5, seconds);
+  myblockfunction_Fahren_Zeit_S_Leistung__25(2.5, 35.0);
+  // steht mitte bereit für 8 octas
+  wait(0.5, seconds);
+  myblockfunction_Drehen_Zeit_S_Leistung__25(0.3, -25.0);
+  wait(0.5, seconds);
+  myblockfunction_Fahren_Zeit_S_Leistung__25(1.7, 30.0);
+  wait(0.5, seconds);
+  myblockfunction_Drehen_Zeit_S_Leistung__25(0.34, 25.0);
+  wait(0.5, seconds);
+  myblockfunction_Fahren_Zeit_S_Leistung__25(1.5, 30.0);
+  // sthet bande loaDER " UND LONGGOAL
+  // steht an bande
+  myblockfunction_Fahren_Zeit_S_Leistung__25(1.68, -17.0);
+  wait(0.5, seconds);
+  myblockfunction_Drehen_Zeit_S_Leistung__25(0.781, -25.0);
+  wait(0.5, seconds);
+  myblockfunction_Fahren_Zeit_S_Leistung__25(1.8, -17.0);
+  // steht longgoal
+  myblockfunction_Fahren_Zeit_S_Leistung__25(0.17, 30.0);
+  wait(0.5, seconds);
+  longgoal.spin(forward);
+  intake.spin(forward);
+  wait(0.15, seconds);
+  loader.set(false);
+  intake.spin(reverse);
+  wait(3.0, seconds);
+  longgoal.stop();
+  wait(0.5, seconds);
+  myblockfunction_Fahren_Zeit_S_Leistung__25(2.8, 20.0);
+  wait(0.5, seconds);
+  myblockfunction_Fahren_Zeit_S_Leistung__25(0.4, -20.0);
+  wait(0.5, seconds);
+  myblockfunction_Fahren_Zeit_S_Leistung__25(0.7, 30.0);
+  wait(0.5, seconds);
+  myblockfunction_Fahren_Zeit_S_Leistung__25(0.6, -20.0);
+  wait(0.5, seconds);
+  myblockfunction_Fahren_Zeit_S_Leistung__25(1.0, 30.0);
+  wait(0.5, seconds);
+  // loader fertig
+  myblockfunction_Fahren_Zeit_S_Leistung__25(1.0, -30.0);
+  loader.set(true);
+  myblockfunction_Drehen_Zeit_S_Leistung__25(0.785, 25.0);
+  wait(0.5, seconds);
+  myblockfunction_Fahren_Zeit_S_Leistung__25(1.2, 30.0);
+  wait(0.5, seconds);
+  // steht an bande
+  myblockfunction_Fahren_Zeit_S_Leistung__25(1.68, -17.0);
+  wait(0.5, seconds);
+  myblockfunction_Drehen_Zeit_S_Leistung__25(0.781, -25.0);
+  wait(0.5, seconds);
+  myblockfunction_Fahren_Zeit_S_Leistung__25(1.5, -17.0);
+  // steht longgoal
+  myblockfunction_Fahren_Zeit_S_Leistung__25(0.17, 30.0);
+  wait(0.5, seconds);
+  longgoal.spin(forward);
+  intake.spin(forward);
+  wait(0.15, seconds);
+  intake.spin(reverse);
+  wait(3.0, seconds);
+  myblockfunction_Fahren_Zeit_S_Leistung__25(0.3, 35.0);
+  wait(0.5, seconds);
+  myblockfunction_Drehen_Zeit_S_Leistung__25(0.4, 25.0);
+  wait(0.5, seconds);
+  myblockfunction_Fahren_Zeit_S_Leistung__25(2.2, 35.0);
+  wait(0.5, seconds);
+  myblockfunction_Drehen_Zeit_S_Leistung__25(0.5, 25.0);
+  wait(0.5, seconds);
+  myblockfunction_Fahren_Zeit_S_Leistung__25(2.2, 50.0);
+  return 0;
+}
+
+// "when started" hat block
+int whenStarted1() {
+  myblockfunction_Einstellungen();
+  return 0;
+}
+
+// "when Controller1 ButtonR2 pressed" hat block
+void onevent_Controller1ButtonR2_pressed_0() {
+  intake.spin(forward);
+  longgoal.spin(reverse);
+  middlegoal.set(true);
+}
+
+// "when Controller1 ButtonL1 released" hat block
+void onevent_Controller1ButtonL1_released_0() {
+  intake.stop();
+  longgoal.stop();
+}
+
+// "when Controller1 ButtonRight released" hat block
+void onevent_Controller1ButtonRight_released_0() {
+  endgame.set(true);
+  wait(0.2, seconds);
+  waitUntil(Controller1.ButtonRight.pressing());
+  endgame.set(false);
+  wait(0.2, seconds);
+}
+
+// "when Controller1 ButtonR2 released" hat block
+void onevent_Controller1ButtonR2_released_0() {
+  intake.stop();
+  longgoal.stop();
+}
+
+void VEXcode_driver_task() {
+  // Start the driver control tasks....
+  vex::task drive0(ondriver_drivercontrol_0);
+  while(Competition.isDriverControl() && Competition.isEnabled()) {this_thread::sleep_for(10);}
+  drive0.stop();
+  return;
+}
+
+void VEXcode_auton_task() {
+  // Start the auton control tasks....
+  vex::task auto0(onauton_autonomous_0);
+  while(Competition.isAutonomous() && Competition.isEnabled()) {this_thread::sleep_for(10);}
+  auto0.stop();
+  return;
+}
+
+
+
+int main() {
+  vex::competition::bStopTasksBetweenModes = false;
+  Competition.autonomous(VEXcode_auton_task);
+  Competition.drivercontrol(VEXcode_driver_task);
+
+  // Initializing Robot Configuration. DO NOT REMOVE!
+  vexcodeInit();
+
+  // register event handlers
+  Controller1.ButtonL2.pressed(onevent_Controller1ButtonL2_pressed_0);
+  Controller1.ButtonY.released(onevent_Controller1ButtonY_released_0);
+  Controller1.ButtonL2.released(onevent_Controller1ButtonL2_released_0);
+  Controller1.ButtonR1.pressed(onevent_Controller1ButtonR1_pressed_0);
+  Controller1.ButtonR1.released(onevent_Controller1ButtonR1_released_0);
+  Controller1.ButtonL1.pressed(onevent_Controller1ButtonL1_pressed_0);
+  Controller1.ButtonLeft.released(onevent_Controller1ButtonLeft_released_0);
+  Controller1.ButtonR2.pressed(onevent_Controller1ButtonR2_pressed_0);
+  Controller1.ButtonL1.released(onevent_Controller1ButtonL1_released_0);
+  Controller1.ButtonRight.released(onevent_Controller1ButtonRight_released_0);
+  Controller1.ButtonR2.released(onevent_Controller1ButtonR2_released_0);
+
+  wait(15, msec);
+  whenStarted1();
+}
